@@ -1,0 +1,32 @@
+
+import cv2
+
+
+2	+
+import numpy as np
+3	+
+4	+
+image = cv2.imread("C:/CV EXP/image.jpeg")
+5	+
+rows, cols = image.shape[:2]
+6	+
+7	+
+f = max(rows, cols)
+8	+
+src_pts = np.float32([[0,0],[cols-1,0],[cols-1,rows-1],[0,rows-1]])
+9	+
+dst_pts = np.float32([[cols-1,0],[cols-1,rows-1],[0,rows-1],[0,0]])
+10	+
+11	+
+matrix = cv2.getPerspectiveTransform(src_pts, dst_pts)
+12	+
+rotated = cv2.warpPerspective(image, matrix, (cols, rows))
+13	+
+14	+
+cv2.imshow("Original Image", image)
+15	+
+cv2.imshow("90-Degree Y-Axis Rotation", rotated)
+16	+
+cv2.waitKey(0)
+17	+
+cv2.destroyAllWindows()
