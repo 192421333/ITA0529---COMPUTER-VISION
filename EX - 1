@@ -1,0 +1,29 @@
+import cv2
+
+
+2	+
+3	+
+image_path = r"C:\CV EXP 1\image.jpeg"
+4	+
+5	+
+image = cv2.imread(image_path)
+6	+
+7	+
+print("Trying to load:", image_path)
+8	+
+9	+
+if image is None:
+10	+
+    print("Image not found. Check the file name or path.")
+11	+
+else:
+12	+
+    gray = cv2.cvtColor(image, cv2.COLOR_BGR2GRAY)
+13	+
+    cv2.imshow("Original Image", image)
+14	+
+    cv2.imshow("Grayscale Image", gray)
+15	+
+    cv2.waitKey(0)
+16	+
+    cv2.destroyAllWindows()
